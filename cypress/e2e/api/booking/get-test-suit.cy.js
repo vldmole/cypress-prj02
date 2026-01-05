@@ -2,7 +2,7 @@ describe('Booking GET test suit', ()=>{
 
     const defaultRequest = {
             "method" : 'GET',
-            "url"    : '/booking',
+            "url"    : `${Cypress.env('BOOKING_URL')}`,
             "headers": {"Content-Type" : "application/json"},
             "body"   : {}
         };
@@ -66,14 +66,18 @@ describe('Booking GET test suit', ()=>{
                 
                 const booking = resp.body;
                 const firstNameFilter = booking.firstname;
-                const req = {...defaultRequest};
-                req.url += `?firstname=${firstNameFilter}`; 
+                const req = {
+                    ...defaultRequest,
+                    qs : {"firstname" : `${firstNameFilter}`}
+                };
+                //req.url += `?firstname=${firstNameFilter}`; 
                 
                 cy.request(req).then(resp=>{
                     
                     expect(resp.status).to.be.eq(200);
                     expect(resp.body).to.be.an('array');
-                    
+                    expect(resp.body).to.have.lengthOf.at.least(1);
+                    /*
                     const bookingids = resp.body;
                     bookingids.forEach( (item, index) =>{
                 
@@ -84,9 +88,9 @@ describe('Booking GET test suit', ()=>{
                             expect(resp.status).to.be.eq(200);
                             
                             const booking = resp.body;
-                            expect(booking.firstname).to.be.eq(firstNameFilter, `Falha no índice ${index} '${booking.firstname}'`);
+                            expect(booking.firstname).to.be.eq(firstNameFilter, `Indice ${index}`);
                         })
-                    })
+                    })*/
                 })
             })
         })

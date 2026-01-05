@@ -8,9 +8,11 @@ module.exports = defineConfig({
     },
     env: {
       requestMode: true,
-      AUTH_URL:'/auth',
-      USER_NAME:"admin",
-      PASSWORD: "password123"
+      AUTH_URL : '/auth',
+      USER_NAME: "admin",
+      PASSWORD : "password123",
+
+      BOOKING_URL : '/booking',
     }
   },
 });
